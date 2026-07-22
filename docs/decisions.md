@@ -37,6 +37,11 @@
 - Son Güncelleme Tarihi: 23.07.2026
 - Karar: Koleksiyon şemaları (Products, Dealers vb.) her değiştiğinde tipler yeniden üretilecek, frontend tarafında elle DTO/Interface yazılmayacak.
 
+### Payload Tip Üretimi ve Node.js Modül Sistemi
+- Seçim: **`package.json`'a `"type": "module"` eklendi**
+- Son Güncelleme Tarihi: 23.07.2026
+- Sebep: Node 22 üzerinde `payload generate:types` komutu çalıştırılırken `ERR_REQUIRE_ASYNC_MODULE` hatası alındı. `payload.config.ts` CommonJS olarak yorumlanıyordu, ama `@payloadcms/richtext-lexical` paketi üst düzey (top-level) `await` içeren saf bir ESM modülü olduğu için tsx bunu `require()` ile çağırınca çöküyordu. Projeyi ESM olarak işaretlemek Node'un modülü doğrudan `import` etmesini sağladı ve sorunu çözdü; değişiklik sonrası dev sunucusu ve admin panel test edildi, sorun görülmedi.
+
 ### Bayi ve Servis Ağı Gösterimi
 - Seçim: **İl/İlçe bazlı gruplanmış, aranabilir kart listesi** (harita değil)
 - Son Güncelleme Tarihi: 23.07.2026

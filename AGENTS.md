@@ -5,6 +5,7 @@ Next.js (App Router) + Payload CMS + PostgreSQL (Supabase) ile geliştirilen,
 GOLD Tarım Makineleri için kurumsal tanıtım ve ürün katalog sitesi.
 E-ticaret yok. Firma personeli, kurulacak yönetim paneli üzerinden içerik
 güncelleyecek.
+GOLD, kendi markası altında tarım makinesi üreten bir Türk firmasıdır (distribütör değil, üretici). Ürün gamı: çapa makineleri, motopomplar, çok amaçlı motorlar, aksesuar/yedek parça. Hedef kitle: son kullanıcı çiftçiler, bayi/toptancılar ve ihracat alıcıları.
 
 ## Klasör Yapısı
 - `src/app/(frontend)/` — herkese açık site sayfaları
