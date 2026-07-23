@@ -63,9 +63,32 @@
 - Son Güncelleme Tarihi: 23.07.2026
 - Sebep: Vercel'in ücretsiz planı ticari kullanıma kapalı. Altyapının firmaya ait olması, iş ilişkisi bittiğinde erişim/mülkiyet anlaşmazlığı çıkmasını önlüyor.
 
+### Kategori İkonları
+- Seçim: **Categories koleksiyonuna `icon` alanı** (text, lucide-react ikon adı, örn. "sprout")
+- Son Güncelleme Tarihi: 23.07.2026
+- Alternatifler: Kod içinde slug → ikon eşleme objesi tutmak
+- Sebep: Firma personeli kod bilmeden yeni kategori ekleyebilmeli. Kod içi eşleme her yeni kategoride bir geliştirici müdahalesi gerektirir, bu panelden-yönetim şartına aykırı.
+
+### Site Ayarları (İletişim Bilgileri)
+- Seçim: **Yeni bir `site-settings` Payload Global'i** — adres, telefon, mesai saati, kuruluş yılı, sosyal medya linkleri
+- Son Güncelleme Tarihi: 23.07.2026
+- Sebep: Bu bilgiler nadiren değişse de panelden güncellenebilir olmalı, koda gömülmemeli. Kapsam bilinçli olarak dar tutuldu (yalnızca header/footer için gereken alanlar); firma rakamları gibi diğer olası site ayarları alanları ihtiyaç oldukça eklenecek.
+
+### Tema/Stil Uygulaması
+- Seçim: **Tailwind CSS v4'ün CSS-first `@theme` bloğu** ile marka renk/font tokenleri (`--color-accent`, `--color-surface` vb.) tanımlandı
+- Son Güncelleme Tarihi: 23.07.2026
+- Sebep: AGENTS.md'nin "renkleri hardcoded yazma, tema değişkenlerini kullan" kuralı; bileşenlerde inline hex yerine bu tokenlerden türeyen Tailwind utility sınıfları kullanılıyor.
+
 ---
 
 ## Netleşmemiş Sorular
+
+### Dosya Depolama / Vercel Serverless Uyumluluğu
+Payload'ın varsayılan yerel disk yükleme sistemi Vercel'in serverless
+ortamında kalıcı çalışmıyor (dosya sistemi ephemeral). Gerçek ürün/kategori
+görselleri yüklenmeye başlamadan önce bir bulut depolama eklentisi (Vercel
+Blob veya S3-uyumlu `@payloadcms/storage-*`) entegre edilmesi gerekiyor.
+Netleşince yukarıya taşınıp tarihlenecek.
 
 ### Site yapısı: tek sayfa mı çok sayfa mı
 Mevcut tasarım tek sayfa (anchor-link) yapısında; 40+ model olacaksa

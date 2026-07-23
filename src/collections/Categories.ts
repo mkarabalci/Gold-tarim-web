@@ -26,5 +26,13 @@ export const Categories: CollectionConfig = {
       type: 'upload',
       relationTo: 'media',
     },
+    {
+      name: 'icon',
+      type: 'text',
+      required: true,
+      admin: {
+        description: 'lucide-react icon adı, örn. "sprout" (bkz. lucide.dev/icons)',
+      },
+    },
   ],
 }

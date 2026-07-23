@@ -11,6 +11,7 @@ import { Categories } from "./collections/Categories";
 import { Series } from "./collections/Series";
 import { Products } from "./collections/Products";
 import { Dealers } from "./collections/Dealers";
+import { SiteSettings } from "./globals/SiteSettings";
 
 const filename = fileURLToPath(import.meta.url);
 const dirname = path.dirname(filename);
@@ -23,6 +24,7 @@ export default buildConfig({
     },
   },
   collections: [Users, Media, Categories, Series, Products, Dealers],
+  globals: [SiteSettings],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || "",
   typescript: {
