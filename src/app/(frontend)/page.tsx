@@ -1,58 +1,80 @@
-import { headers as getHeaders } from 'next/headers.js'
-import Image from 'next/image'
 import { getPayload } from 'payload'
-import React from 'react'
-import { fileURLToPath } from 'url'
 
 import config from '@/payload.config'
+import { SiteHeader } from '@/components/site-header'
+import { SiteFooter } from '@/components/site-footer'
+import { HeroSection } from '@/components/hero-section'
+import { CategoryGrid, type CategoryWithCount } from '@/components/category-grid'
+import { FeaturedProduct } from '@/components/featured-product'
+import { DealerNetwork, type DealerGroup } from '@/components/dealer-network'
+import type { Dealer } from '@/payload-types'
+
+export const dynamic = 'force-dynamic'
+
+function groupDealersByLocation(dealers: Dealer[]): DealerGroup[] {
+  const groups: DealerGroup[] = []
+  const indexByKey = new Map<string, number>()
+
+  for (const dealer of dealers) {
+    const key = `${dealer.city}__${dealer.district ?? ''}`
+    const existingIndex = indexByKey.get(key)
+    if (existingIndex === undefined) {
+      indexByKey.set(key, groups.length)
+      groups.push({ city: dealer.city, district: dealer.district ?? null, dealers: [dealer] })
+    } else {
+      groups[existingIndex].dealers.push(dealer)
+    }
+  }
+
+  return groups
+}
 
 export default async function HomePage() {
-  const headers = await getHeaders()
   const payloadConfig = await config
   const payload = await getPayload({ config: payloadConfig })
-  const { user } = await payload.auth({ headers })
 
-  const fileURL = `vscode://file/${fileURLToPath(import.meta.url)}`
+  const [categoriesResult, dealersResult, featuredResult, allProductsResult, siteSettings] =
+    await Promise.all([
+      payload.find({ collection: 'categories', sort: 'name', limit: 100 }),
+      payload.find({ collection: 'dealers', sort: 'city', limit: 200 }),
+      payload.find({
+        collection: 'products',
+        where: { tags: { contains: 'featured' } },
+        limit: 1,
+        depth: 2,
+      }),
+      payload.find({ collection: 'products', limit: 0 }),
+      payload.findGlobal({ slug: 'site-settings' }),
+    ])
+
+  const categoriesWithCount: CategoryWithCount[] = await Promise.all(
+    categoriesResult.docs.map(async (category) => {
+      const productsInCategory = await payload.find({
+        collection: 'products',
+        where: { 'series.category': { equals: category.id } },
+        limit: 0,
+      })
+      return { ...category, productCount: productsInCategory.totalDocs }
+    }),
+  )
+
+  const dealerGroups = groupDealersByLocation(dealersResult.docs)
+  const featuredProduct = featuredResult.docs[0] ?? null
 
   return (
-    <div className="home">
-      <div className="content">
-        <picture>
-          <source srcSet="https://raw.githubusercontent.com/payloadcms/payload/3.x/packages/ui/src/assets/payload-favicon.svg" />
-          <Image
-            alt="Payload Logo"
-            height={65}
-            src="https://raw.githubusercontent.com/payloadcms/payload/3.x/packages/ui/src/assets/payload-favicon.svg"
-            width={65}
-          />
-        </picture>
-        {!user && <h1>Welcome to your new project.</h1>}
-        {user && <h1>Welcome back, {user.email}</h1>}
-        <div className="links">
-          <a
-            className="admin"
-            href={payloadConfig.routes.admin}
-            rel="noopener noreferrer"
-            target="_blank"
-          >
-            Go to admin panel
-          </a>
-          <a
-            className="docs"
-            href="https://payloadcms.com/docs"
-            rel="noopener noreferrer"
-            target="_blank"
-          >
-            Documentation
-          </a>
-        </div>
-      </div>
-      <div className="footer">
-        <p>Update this page by editing</p>
-        <a className="codeLink" href={fileURL}>
-          <code>app/(frontend)/page.tsx</code>
-        </a>
-      </div>
+    <div className="min-h-screen overflow-x-hidden bg-background">
+      <SiteHeader siteSettings={siteSettings} />
+      <HeroSection
+        dealerCount={dealersResult.totalDocs}
+        productCount={allProductsResult.totalDocs}
+        foundingYear={siteSettings.foundingYear}
+      />
+      <CategoryGrid categories={categoriesWithCount} />
+      {featuredProduct && (
+        <FeaturedProduct product={featuredProduct} whatsappPhone={siteSettings.phone} />
+      )}
+      <DealerNetwork groups={dealerGroups} />
+      <SiteFooter siteSettings={siteSettings} />
     </div>
   )
 }
