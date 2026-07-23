@@ -14,6 +14,11 @@ export const SiteSettings: GlobalConfig = {
       required: true,
     },
     {
+      name: 'email',
+      type: 'text',
+      required: true,
+    },
+    {
       name: 'workingHours',
       type: 'text',
       required: true,

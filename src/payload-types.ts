@@ -476,6 +476,7 @@ export interface SiteSetting {
   id: number;
   address: string;
   phone: string;
+  email: string;
   workingHours: string;
   foundingYear: number;
   socialLinks?:
@@ -495,6 +496,7 @@ export interface SiteSetting {
 export interface SiteSettingsSelect<T extends boolean = true> {
   address?: T;
   phone?: T;
+  email?: T;
   workingHours?: T;
   foundingYear?: T;
   socialLinks?:
