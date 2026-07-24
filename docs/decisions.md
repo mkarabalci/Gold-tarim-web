@@ -69,6 +69,12 @@
 - Alternatifler: Kod içinde slug → ikon eşleme objesi tutmak
 - Sebep: Firma personeli kod bilmeden yeni kategori ekleyebilmeli. Kod içi eşleme her yeni kategoride bir geliştirici müdahalesi gerektirir, bu panelden-yönetim şartına aykırı.
 
+### Dosya Depolama (Vercel Serverless Uyumluluğu)
+- Seçim: **Vercel Blob** (`@payloadcms/storage-vercel-blob`)
+- Son Güncelleme Tarihi: 24.07.2026
+- Alternatifler: Supabase Storage (S3-uyumlu, `@payloadcms/storage-s3` ile bağlanır — zaten kullanılan Supabase planına dahil olabilir ama manuel S3-uyumluluk config'i gerektirir), Cloudflare R2 (en ucuz/taşınabilir ama üçüncü bir vendor hesabı eklerdi)
+- Sebep: Payload'ın varsayılan yerel disk yükleme sistemi Vercel'in serverless ortamında kalıcı çalışmıyor (dosya sistemi ephemeral). Vercel Blob, Payload'ın resmi ilk-taraf eklentisiyle geliyor ve en az config/hata yüzeyine sahip; zaten ticari kullanım için Vercel Pro'ya geçilecek olduğundan ek maliyet marjinal. Gerçek bir müşteri projesi olduğu için operasyonel risk/bakım kolaylığı, maliyetten öncelikli tutuldu.
+
 ### Site Ayarları (İletişim Bilgileri)
 - Seçim: **Yeni bir `site-settings` Payload Global'i** — adres, telefon, mesai saati, kuruluş yılı, sosyal medya linkleri
 - Son Güncelleme Tarihi: 23.07.2026
@@ -82,13 +88,6 @@
 ---
 
 ## Netleşmemiş Sorular
-
-### Dosya Depolama / Vercel Serverless Uyumluluğu
-Payload'ın varsayılan yerel disk yükleme sistemi Vercel'in serverless
-ortamında kalıcı çalışmıyor (dosya sistemi ephemeral). Gerçek ürün/kategori
-görselleri yüklenmeye başlamadan önce bir bulut depolama eklentisi (Vercel
-Blob veya S3-uyumlu `@payloadcms/storage-*`) entegre edilmesi gerekiyor.
-Netleşince yukarıya taşınıp tarihlenecek.
 
 ### Site yapısı: tek sayfa mı çok sayfa mı
 Mevcut tasarım tek sayfa (anchor-link) yapısında; 40+ model olacaksa
