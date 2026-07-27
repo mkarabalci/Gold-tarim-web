@@ -7,7 +7,10 @@ export interface DealerGroup {
   dealers: Dealer[]
 }
 
-const BADGE_LABELS: Record<NonNullable<Dealer['type']>[number], { label: string; icon: string }> = {
+export const BADGE_LABELS: Record<
+  NonNullable<Dealer['type']>[number],
+  { label: string; icon: string }
+> = {
   sales: { label: 'Satış Bayisi', icon: 'store' },
   service: { label: 'Yetkili Servis', icon: 'badge-check' },
 }

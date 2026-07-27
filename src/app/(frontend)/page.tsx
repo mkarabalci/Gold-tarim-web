@@ -5,28 +5,10 @@ import config from '@/payload.config'
 import { HeroSection } from '@/components/hero-section'
 import { CategoryGrid, type CategoryWithCount } from '@/components/category-grid'
 import { FeaturedProduct } from '@/components/featured-product'
-import { DealerNetwork, type DealerGroup } from '@/components/dealer-network'
-import type { Dealer } from '@/payload-types'
+import { DealerNetwork } from '@/components/dealer-network'
+import { groupDealersByLocation } from '@/lib/dealers'
 
 export const dynamic = 'force-dynamic'
-
-function groupDealersByLocation(dealers: Dealer[]): DealerGroup[] {
-  const groups: DealerGroup[] = []
-  const indexByKey = new Map<string, number>()
-
-  for (const dealer of dealers) {
-    const key = `${dealer.city}__${dealer.district ?? ''}`
-    const existingIndex = indexByKey.get(key)
-    if (existingIndex === undefined) {
-      indexByKey.set(key, groups.length)
-      groups.push({ city: dealer.city, district: dealer.district ?? null, dealers: [dealer] })
-    } else {
-      groups[existingIndex].dealers.push(dealer)
-    }
-  }
-
-  return groups
-}
 
 export default async function HomePage() {
   const payloadConfig = await config
