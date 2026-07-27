@@ -85,15 +85,41 @@
 - Son Güncelleme Tarihi: 23.07.2026
 - Sebep: AGENTS.md'nin "renkleri hardcoded yazma, tema değişkenlerini kullan" kuralı; bileşenlerde inline hex yerine bu tokenlerden türeyen Tailwind utility sınıfları kullanılıyor.
 
+### Site Yapısı: Çok Sayfalı Mimari
+- Seçim: **Çok sayfalı yapı** — Anasayfa (özet/teaser) + ayrı Kurumsal, Ürünler (liste), Ürün Detay, Bayilerimiz, İletişim sayfaları
+- Son Güncelleme Tarihi: 28.07.2026
+- Sebep: Tasarım mockup'ları ayrı sayfa/route yapısında hazırlandı ve onaylandı; ürün sayısı arttıkça tek sayfa sürdürülemez hale geliyordu. Anasayfa artık tüm içeriği tekrar etmiyor, ilgili tam sayfalara link veren bir özet görünümüne dönüşüyor.
+
+### Ürün Hiyerarşisi Görünürlüğü (Seri Katmanı)
+- Seçim: **Ürünler sayfasında yalnızca Kategori filtresi**; Seri ayrı bir filtre veya sayfa olarak gösterilmiyor, sadece ürün kartında küçük bir etiket olarak görünüyor
+- Son Güncelleme Tarihi: 28.07.2026
+- Sebep: Kategori → Seri → Model veri modeli korunuyor ama mevcut küçük katalog için üç seviyeli gezinme gereksiz karmaşıklık yaratıyor; seri bilgisi kaybolmadan (etiket olarak) sade bir listeleme tercih edildi.
+
+### Marka Adı
+- Seçim: **"GOLD Tarım Makineleri" (kısa: GOLD)**
+- Son Güncelleme Tarihi: 28.07.2026
+- Sebep: Ürün gamı sadece çapa makinesinden (power tiller) ibaret değil; motopomp, çok amaçlı motor ve aksesuar da var. Tasarım mockup'larında geçen "GOLD Power Tiller" ismi yalnızca bir kategoriyi işaret ettiği için yanıltıcı bulundu ve kullanılmayacak.
+
+### Dil
+- Seçim: **Yalnızca Türkçe** — site ve admin panelinde çok dillilik (TR/EN) ilk sürümde yok
+- Son Güncelleme Tarihi: 28.07.2026
+- Sebep: İngilizce içerik kaynağı yok; yarım/otomatik çeviri kaliteyi düşürür. Firma tek dilde daha rahat yönetir. İhracat ihtiyacı netleşirse ikinci fazda değerlendirilebilir.
+
+### Kurumsal Sayfa İçerik Yönetimi
+- Seçim: **Yeni bir `company-info` Payload global'i** (tarihçe/timeline, misyon, vizyon, üretim tesisi, sertifikalar)
+- Son Güncelleme Tarihi: 28.07.2026
+- Alternatifler: Statik kod (içerik nadiren değişiyor ama panelden yönetim şartına aykırı düşerdi)
+- Sebep: Firma personeli bu içeriği de (yeni sertifika, güncellenmiş tarihçe vb.) panelden düzenleyebilmeli; site-settings'e benzer dar kapsamlı bir global tercih edildi.
+
+### İletişim Formu Kapsamı (İlk Sürüm)
+- Seçim: **Yalnızca arayüz** — form ilk sürümde gerçek gönderim yapmıyor (Turnstile + e-posta/DB kaydı sonraki bir faz)
+- Son Güncelleme Tarihi: 28.07.2026
+- Sebep: Gerçek gönderim yeni bağımlılık ve ortam değişkeni (Turnstile secret, e-posta servisi) gerektiriyor; bu, ayrı onaylanacak bir iş parçası olarak bırakıldı. Kullanıcıyı yanıltmamak için sahte "başarılı" mesajı da gösterilmeyecek.
+
 ---
 
 ## Netleşmemiş Sorular
 
-### Site yapısı: tek sayfa mı çok sayfa mı
-Mevcut tasarım tek sayfa (anchor-link) yapısında; 40+ model olacaksa
-ayrı listeleme + detay sayfaları gerekecek. Netleşince yukarıya taşınıp
-tarihlenecek.
-
-### Faaliyet bazlı gezinme ve seri hiyerarşisi görünürlüğü
+### Faaliyet bazlı gezinme
 "Hangi işi yapacaksınız?" bölümü bazı tasarım iterasyonlarında var,
 bazılarında yok. Netleşince yukarıya taşınıp tarihlenecek.
