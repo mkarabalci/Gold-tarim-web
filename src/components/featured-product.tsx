@@ -1,17 +1,8 @@
 import Image from 'next/image'
+import Link from 'next/link'
 import { Icon } from '@/components/icon'
-import type { Media, Product } from '@/payload-types'
-
-function isMedia(value: number | Media | null | undefined): value is Media {
-  return typeof value === 'object' && value !== null
-}
-
-function toWhatsAppNumber(phone: string): string {
-  const digits = phone.replace(/\D/g, '')
-  if (digits.startsWith('90')) return digits
-  if (digits.startsWith('0')) return `90${digits.slice(1)}`
-  return `90${digits}`
-}
+import { isMedia, toWhatsAppNumber } from '@/lib/whatsapp'
+import type { Product } from '@/payload-types'
 
 interface FeaturedProductProps {
   product: Product
@@ -24,7 +15,7 @@ export function FeaturedProduct({ product, whatsappPhone }: FeaturedProductProps
   const specs = product.specs ?? []
 
   return (
-    <section id="kurumsal" className="border-y border-border bg-[#0a0a0a]">
+    <section className="border-y border-border bg-[#0a0a0a]">
       <div className="mx-auto max-w-[1200px] px-6 py-16 sm:py-24 lg:py-[120px]">
         <div className="grid items-center gap-8 sm:gap-12 lg:grid-cols-2 lg:gap-16">
           <div
@@ -101,6 +92,13 @@ export function FeaturedProduct({ product, whatsappPhone }: FeaturedProductProps
                   PDF Broşür İndir
                 </a>
               )}
+              <Link
+                href={`/urunler/${product.slug}`}
+                className="inline-flex items-center gap-2.5 rounded-[10px] border-[1.5px] border-[#3a3a3a] px-6 py-3.5 text-[15px] font-bold transition hover:border-accent hover:text-accent"
+              >
+                <Icon name="arrow-right" className="h-[18px] w-[18px]" />
+                Detaylı İncele
+              </Link>
             </div>
           </div>
         </div>
