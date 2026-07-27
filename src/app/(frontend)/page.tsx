@@ -1,8 +1,6 @@
 import { getPayload } from 'payload'
 
 import config from '@/payload.config'
-import { SiteHeader } from '@/components/site-header'
-import { SiteFooter } from '@/components/site-footer'
 import { HeroSection } from '@/components/hero-section'
 import { CategoryGrid, type CategoryWithCount } from '@/components/category-grid'
 import { FeaturedProduct } from '@/components/featured-product'
@@ -63,7 +61,6 @@ export default async function HomePage() {
 
   return (
     <div className="min-h-screen overflow-x-hidden bg-background">
-      <SiteHeader siteSettings={siteSettings} />
       <HeroSection
         dealerCount={dealersResult.totalDocs}
         productCount={allProductsResult.totalDocs}
@@ -74,7 +71,6 @@ export default async function HomePage() {
         <FeaturedProduct product={featuredProduct} whatsappPhone={siteSettings.phone} />
       )}
       <DealerNetwork groups={dealerGroups} />
-      <SiteFooter siteSettings={siteSettings} />
     </div>
   )
 }

@@ -1,16 +1,17 @@
+import Link from 'next/link'
 import { Icon } from '@/components/icon'
 import type { SiteSetting } from '@/payload-types'
 
 const QUICK_LINKS = [
-  { href: '#kurumsal', label: 'Kurumsal' },
-  { href: '#urunler', label: 'Ürünler' },
-  { href: '#bayiler', label: 'Bayilerimiz' },
-  { href: '#iletisim', label: 'İletişim' },
+  { href: '/kurumsal', label: 'Kurumsal' },
+  { href: '/urunler', label: 'Ürünler' },
+  { href: '/bayiler', label: 'Bayilerimiz' },
+  { href: '/iletisim', label: 'İletişim' },
 ]
 
 export function SiteFooter({ siteSettings }: { siteSettings: SiteSetting }) {
   return (
-    <footer id="iletisim" className="border-t border-border bg-[#0a0a0a]">
+    <footer className="border-t border-border bg-[#0a0a0a]">
       <div className="mx-auto max-w-[1200px] px-6 pb-10 pt-14 sm:pt-20">
         <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
           <div className="max-w-[320px]">
@@ -74,9 +75,9 @@ export function SiteFooter({ siteSettings }: { siteSettings: SiteSetting }) {
             </h4>
             <div className="mt-4.5 flex flex-col gap-3">
               {QUICK_LINKS.map((link) => (
-                <a key={link.href} href={link.href} className="text-sm text-muted hover:text-accent">
+                <Link key={link.href} href={link.href} className="text-sm text-muted hover:text-accent">
                   {link.label}
-                </a>
+                </Link>
               ))}
             </div>
           </div>

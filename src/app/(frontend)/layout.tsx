@@ -1,6 +1,10 @@
 import React from 'react'
 import { Archivo, Barlow } from 'next/font/google'
 import type { Metadata } from 'next'
+import { getPayload } from 'payload'
+import config from '@/payload.config'
+import { SiteHeader } from '@/components/site-header'
+import { SiteFooter } from '@/components/site-footer'
 import './globals.css'
 
 const archivo = Archivo({
@@ -26,9 +30,17 @@ export const metadata: Metadata = {
 export default async function RootLayout(props: { children: React.ReactNode }) {
   const { children } = props
 
+  const payloadConfig = await config
+  const payload = await getPayload({ config: payloadConfig })
+  const siteSettings = await payload.findGlobal({ slug: 'site-settings' })
+
   return (
     <html lang="tr" className={`${archivo.variable} ${barlow.variable}`}>
-      <body>{children}</body>
+      <body className="overflow-x-hidden bg-background">
+        <SiteHeader siteSettings={siteSettings} />
+        {children}
+        <SiteFooter siteSettings={siteSettings} />
+      </body>
     </html>
   )
 }
