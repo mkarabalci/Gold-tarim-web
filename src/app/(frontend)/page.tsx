@@ -1,5 +1,6 @@
 import { getPayload } from 'payload'
 
+import Link from 'next/link'
 import config from '@/payload.config'
 import { HeroSection } from '@/components/hero-section'
 import { CategoryGrid, type CategoryWithCount } from '@/components/category-grid'
@@ -57,6 +58,7 @@ export default async function HomePage() {
   )
 
   const dealerGroups = groupDealersByLocation(dealersResult.docs)
+  const dealerGroupsPreview = dealerGroups.slice(0, 3)
   const featuredProduct = featuredResult.docs[0] ?? null
 
   return (
@@ -70,7 +72,15 @@ export default async function HomePage() {
       {featuredProduct && (
         <FeaturedProduct product={featuredProduct} whatsappPhone={siteSettings.phone} />
       )}
-      <DealerNetwork groups={dealerGroups} />
+      <DealerNetwork groups={dealerGroupsPreview} />
+      <div className="mx-auto max-w-[1200px] px-6 pb-16 sm:pb-24 lg:pb-[120px]">
+        <Link
+          href="/bayiler"
+          className="inline-flex items-center gap-2 text-sm font-bold text-accent hover:opacity-80"
+        >
+          Tüm Bayileri Gör
+        </Link>
+      </div>
     </div>
   )
 }

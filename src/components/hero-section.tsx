@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import { Icon } from '@/components/icon'
 
 interface HeroSectionProps {
@@ -10,7 +11,7 @@ export function HeroSection({ dealerCount, productCount, foundingYear }: HeroSec
   const yearsOfExperience = new Date().getFullYear() - foundingYear
 
   return (
-    <section id="top" className="relative overflow-hidden">
+    <section className="relative overflow-hidden">
       <div
         className="absolute inset-0"
         style={{
@@ -42,20 +43,20 @@ export function HeroSection({ dealerCount, productCount, foundingYear }: HeroSec
         </p>
 
         <div className="mt-8 flex flex-wrap gap-3.5">
-          <a
-            href="#urunler"
+          <Link
+            href="/urunler"
             className="inline-flex items-center gap-2.5 rounded-[11px] bg-accent px-[30px] py-4 text-base font-bold text-background shadow-[0_10px_30px_rgba(248,138,0,.3)] transition hover:brightness-110"
           >
             <Icon name="book-open" className="h-[19px] w-[19px]" />
             Kataloğu İncele
-          </a>
-          <a
-            href="#bayiler"
+          </Link>
+          <Link
+            href="/bayiler"
             className="inline-flex items-center gap-2.5 rounded-[11px] border-[1.5px] border-[#3a3a3a] px-[30px] py-4 text-base font-bold transition hover:border-accent hover:text-accent"
           >
             <Icon name="map-pin" className="h-[19px] w-[19px]" />
             Bayilerimizi Gör
-          </a>
+          </Link>
         </div>
 
         <div className="mt-11 flex flex-wrap gap-8 border-t border-[#232323] pt-8 sm:mt-[72px] sm:gap-16">
