@@ -22,6 +22,13 @@
 - Son Güncelleme Tarihi: 22.07.2026
 - Sebep: Direct Connection IPv6 gerektiriyor, geliştirme ortamı IPv4 üzerinden bağlanıyor; Session Pooler bu uyumsuzluğu çözüyor.
 
+### Veritabanı Bağlantı Tipi — Session Pooler'dan Transaction Pooler'a Geçiş
+- Seçim: **Transaction Pooler** (port 6543), Session Pooler (port 5432) yerine — yukarıdaki IPv6/IPv4 gerekçesi hâlâ geçerli, Direct Connection'a dönülmüyor
+- Son Güncelleme Tarihi: 28.07.2026
+- Sebep: Session Pooler'ın 15 bağlantı limiti doluyordu (`EMAXCONNSESSION`) — yerel geliştirme (`next dev`) ve firmanın canlı siteden panele girmesi aynı anda aynı veritabanına bağlanınca, Session modu her açık istemci soketine (boşta olsa bile) kalıcı bir arka uç bağlantısı ayırdığı için limit hızla doluyordu. Transaction modu bağlantıları işlem bazında paylaştırdığı için aynı anda çok daha fazla istemciye izin veriyor.
+- Not: Payload'ın Postgres adaptörü (`@payloadcms/db-postgres`, Drizzle'ın `node-postgres` dialect'i üzerinden ham `pg.Pool` kullanıyor) hiçbir zaman isimlendirilmiş (named) prepared statement oluşturmuyor (kod incelendi, `.prepare()` çağrısı yok) — bu yüzden Transaction modunun yasakladığı şeyle çakışmıyor, ek bir "prepared statement kapatma" ayarı gerekmedi.
+- Doğrulama: Geçiş sonrası yerel `next dev` (şema push dahil) ve firmanın canlı panel kullanımı aynı anda test edildi, hata görülmedi — yukarıdaki `pushDevSchema`/Transaction modu uyumluluğu artık doğrulanmış bir gerçek, varsayım değil.
+
 ### Ürün Özellikleri Mimarisi
 - Seçim: **Esnek/dinamik alan yapısı** (array field: label + value çiftleri), sabit sütun değil
 - Son Güncelleme Tarihi: 23.07.2026
