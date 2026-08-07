@@ -1,5 +1,7 @@
 import type { CollectionConfig } from 'payload'
 
+import { formatSlug } from './hooks/formatSlug'
+
 export const Products: CollectionConfig = {
   slug: 'products',
   admin: {
@@ -16,6 +18,12 @@ export const Products: CollectionConfig = {
       type: 'text',
       required: true,
       unique: true,
+      admin: {
+        readOnly: true,
+      },
+      hooks: {
+        beforeValidate: [formatSlug('name')],
+      },
     },
     {
       name: 'series',
